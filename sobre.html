@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre - Garage Underground</title>
+  <style>
+    /* CSS Inline - Sobre (responsividade) */
+    * { box-sizing: border-box; }
+    @media (max-width: 768px) {
+      .sobre-grid-3 { grid-template-columns: 1fr !important; }
+      .menu-links {
+        display: none !important;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(255,255,255,0.98);
+        flex-direction: column;
+        padding: 0.8rem 1.2rem;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      }
+      .menu-links.open { display: flex !important; flex-direction: column; }
+      .menu-links a {
+        padding: 0.7rem 0 !important;
+        font-size: 0.95rem !important;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+      }
+      .menu-links a:last-child { border-bottom: none; }
+      .botao-menu { display: block !important; }
+      .sobre-footer-grid { grid-template-columns: 1fr !important; padding: 0 1.2rem 2rem !important; }
+      .sobre-hero-title { font-size: 2rem !important; }
+      nav { padding: 0.8rem 1.2rem !important; }
+      section { padding: 3rem 1.2rem !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; font-family:'Segoe UI',Arial,sans-serif; color:#333; background:#fff; line-height:1.7; overflow-x:hidden;">
+
+  <!-- CABECALHO / NAVEGACAO -->
+  <header>
+    <nav style="display:flex; align-items:center; justify-content:space-between; padding:0.8rem 3rem; background:rgba(240,240,245,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,0.08); position:sticky; top:0; z-index:1000;">
+      <a href="index.html" style="display:flex; align-items:center; text-decoration:none;">
+        <img src="images/logo.png" alt="Garage Underground" style="height:56px; width:auto; display:block;">
+      </a>
+      <button class="botao-menu" onclick="toggleMenu(this)" style="display:none; background:none; border:none; color:#1a1a2e; font-size:1.6rem; cursor:pointer; padding:0.3rem;">&#9776;</button>
+      <div class="menu-links" style="display:flex; gap:0.5rem; list-style:none;">
+        <a href="index.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Home</a>
+        <a href="sobre.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:700; color:#a855f7; text-decoration:none;">Sobre</a>
+        <a href="veiculos.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Veículos</a>
+        <a href="cadastro.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Cadastro</a>
+        <a href="reserva.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Reserva</a>
+        <a href="simulador.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Simulador</a>
+        <a href="contato.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CABECALHO DA PAGINA -->
+  <section style="background:linear-gradient(180deg,#1a1a2e 0%,#2d1b4e 100%); padding:5rem 2rem 3rem; text-align:center; border-bottom:1px solid rgba(168,85,247,0.1);">
+    <h1 class="sobre-hero-title" style="font-size:2.8rem; font-weight:900; color:#fff; margin-bottom:0.5rem; text-transform:uppercase;">Sobre a Garage Underground</h1>
+    <p style="color:rgba(255,255,255,0.6); font-size:1.05rem;">A primeira locadora do Brasil focada em populares brasileiros tunados.</p>
+    <div style="margin-top:1rem; font-size:0.88rem; color:rgba(255,255,255,0.4);">
+      <a href="index.html" style="color:rgba(255,255,255,0.4); text-decoration:none;">Home</a> / <span style="color:#a855f7;">Sobre</span>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS -->
+  <section style="padding:5rem 3rem; max-width:1200px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <h2 style="font-size:2.4rem; font-weight:900; color:#1a1a2e; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:-0.5px;">Quem Somos</h2>
+      <div style="width:60px; height:3px; background:linear-gradient(135deg,#a855f7,#7c3aed); margin:0.8rem auto; border-radius:2px;"></div>
+    </div>
+    <div style="max-width:800px; margin:0 auto; text-align:center;">
+      <p style="color:#6b7280; font-size:1rem; line-height:1.8;">
+        A Garage Underground nasceu em 2005 da paixão de um grupo de entusiastas que acreditava que carros populares brasileiros modificados mereciam ser experimentados por todos. Nosso DNA é a cultura turbo. Gol Quadrado, Uno Mille, Monza e Saveiro preparados na mão, com motor forjado, turbina e escape esportivo.
+      </p>
+      <p style="color:#6b7280; font-size:1rem; line-height:1.8; margin-top:1rem;">
+        Mas a garagem cresceu. Hoje oferecemos também clássicos restaurados com alma original e convencionais modernos com visual modificado. Três categorias, uma essência: entregar ao cliente uma experiência automotiva única, com segurança e qualidade em cada detalhe.
+      </p>
+      <p style="color:#6b7280; font-size:1rem; line-height:1.8; margin-top:1rem;">
+        Nossa frota é curada e mantida por preparadores profissionais. Cada carro passa por inspeção técnica completa e conta com seguro total cobrindo todas as modificações. Atendemos entusiastas, fotógrafos automotivos, participantes de encontros e qualquer pessoa que queira viver a cultura tuning brasileira na prática.
+      </p>
+    </div>
+  </section>
+
+  <!-- NOSSA EQUIPE -->
+  <section style="background:#f3f0ff; padding:5rem 0; border-top:1px solid rgba(168,85,247,0.08); border-bottom:1px solid rgba(168,85,247,0.08);">
+    <div style="max-width:1200px; margin:0 auto; padding:0 3rem;">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <h2 style="font-size:2.4rem; font-weight:900; color:#1a1a2e; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:-0.5px;">Nossa Equipe</h2>
+        <div style="width:60px; height:3px; background:linear-gradient(135deg,#a855f7,#7c3aed); margin:0.8rem auto; border-radius:2px;"></div>
+        <p style="color:#666; font-size:1rem;">As pessoas que transformaram uma paixão em garagem.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:2rem; max-width:1000px; margin:0 auto;">
+
+        <div style="text-align:center;">
+          <img src="images/fundador-janaina.jpg" alt="Janaina Figueiredo" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; display:block; border:3px solid #a855f7;">
+          <h3 style="font-size:1rem; font-weight:700; color:#1a1a2e; margin-bottom:0.3rem;">Janaina Figueiredo</h3>
+          <p style="font-size:0.8rem; color:#a855f7; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem;">Fundadora e CEO</p>
+          <p style="font-size:0.85rem; color:#6b7280; line-height:1.5;">Entusiasta por tecnologia automotiva e modificações.</p>
+        </div>
+
+        <div style="text-align:center;">
+          <img src="images/fundador-yulia.png" alt="Yulia Meirelles" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; display:block; border:3px solid #a855f7;">
+          <h3 style="font-size:1rem; font-weight:700; color:#1a1a2e; margin-bottom:0.3rem;">Yulia Meirelles</h3>
+          <p style="font-size:0.8rem; color:#a855f7; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem;">Diretora Técnica</p>
+          <p style="font-size:0.85rem; color:#6b7280; line-height:1.5;">Engenheira mecânica com mais de 15 anos de experiência em preparação de motores turbo.</p>
+        </div>
+
+        <div style="text-align:center;">
+          <img src="images/fundador-bruno.png" alt="Bruno Oliveira" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; display:block; border:3px solid #a855f7;">
+          <h3 style="font-size:1rem; font-weight:700; color:#1a1a2e; margin-bottom:0.3rem;">Bruno Oliveira</h3>
+          <p style="font-size:0.8rem; color:#a855f7; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem;">Head de Operações</p>
+          <p style="font-size:0.85rem; color:#6b7280; line-height:1.5;">Responsável pela curadoria e manutenção de toda a frota.</p>
+        </div>
+
+        <div style="text-align:center;">
+          <img src="images/fundador-marcos.png" alt="Marcos Santos" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; display:block; border:3px solid #a855f7;">
+          <h3 style="font-size:1rem; font-weight:700; color:#1a1a2e; margin-bottom:0.3rem;">Marcos Santos</h3>
+          <p style="font-size:0.8rem; color:#a855f7; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem;">Diretor Comercial</p>
+          <p style="font-size:0.85rem; color:#6b7280; line-height:1.5;">Conecta a garagem com a comunidade tuning nacional.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSSAS CATEGORIAS -->
+  <section style="padding:5rem 3rem; max-width:1200px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <h2 style="font-size:2.4rem; font-weight:900; color:#1a1a2e; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:-0.5px;">Nossas Categorias</h2>
+      <div style="width:60px; height:3px; background:linear-gradient(135deg,#a855f7,#7c3aed); margin:0.8rem auto; border-radius:2px;"></div>
+      <p style="color:#666; font-size:1rem;">Três estilos, uma garagem. O turbo é nosso coração, mas cada categoria tem sua identidade.</p>
+    </div>
+    <div class="sobre-grid-3" style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:2rem;">
+      <div style="background:#fff; border:2px solid #a855f7; border-radius:14px; padding:2rem; text-align:center; box-shadow:0 2px 12px rgba(0,0,0,0.04); position:relative;">
+        <span style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#a855f7; color:#fff; padding:0.2rem 1rem; border-radius:20px; font-size:0.75rem; font-weight:700; text-transform:uppercase;">Nosso forte</span>
+        <h3 style="color:#a855f7; margin-bottom:0.8rem; font-size:1.2rem;">Turbo</h3>
+        <p style="color:#666; font-size:0.9rem;">O coração da garagem. Populares brasileiros turbinados, forjados e preparados para arrancar. Motor redondo, escape brutal e stance de respeito. Gol, Uno, Monza, Saveiro e UP com turbo na veia.</p>
+      </div>
+      <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:2rem; text-align:center; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+        <h3 style="color:#a855f7; margin-bottom:0.8rem; font-size:1.2rem;">Clássico</h3>
+        <p style="color:#666; font-size:0.9rem;">Restaurações de concurso. Fusca, Brasília e outros ícones preservados com alma original. Cromados polidos, pintura de época e mecânica revisada. Para quem valoriza a história sobre rodas.</p>
+      </div>
+      <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:2rem; text-align:center; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+        <h3 style="color:#a855f7; margin-bottom:0.8rem; font-size:1.2rem;">Convencional</h3>
+        <p style="color:#666; font-size:0.9rem;">Sedãs e hatches modernos com visual modificado. Civic, Astra, Corolla e outros modelos com rebaixamento, rodas esportivas e acabamento premium. Conforto e atitude no dia a dia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSAO, VISAO E VALORES -->
+  <section style="background:#f3f0ff; padding:5rem 0; border-top:1px solid rgba(168,85,247,0.08); border-bottom:1px solid rgba(168,85,247,0.08);">
+    <div style="max-width:1200px; margin:0 auto; padding:0 3rem;">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <h2 style="font-size:2.4rem; font-weight:900; color:#1a1a2e; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:-0.5px;">Missão, Visão e Valores</h2>
+        <div style="width:60px; height:3px; background:linear-gradient(135deg,#a855f7,#7c3aed); margin:0.8rem auto; border-radius:2px;"></div>
+      </div>
+      <div class="sobre-grid-3" style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:2rem;">
+        <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:2rem; text-align:center; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+          <h3 style="color:#a855f7; margin-bottom:0.8rem; font-size:1.2rem;">Missão</h3>
+          <p style="color:#666; font-size:0.9rem;">Democratizar o acesso a carros modificados de todas as categorias, proporcionando experiências automotivas únicas com segurança e qualidade profissional.</p>
+        </div>
+        <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:2rem; text-align:center; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+          <h3 style="color:#a855f7; margin-bottom:0.8rem; font-size:1.2rem;">Visão</h3>
+          <p style="color:#666; font-size:0.9rem;">Ser referência nacional em locação de veículos tuning, clássicos e convencionais, expandindo a cultura automotiva modificada para todas as regiões do Brasil.</p>
+        </div>
+        <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:2rem; text-align:center; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+          <h3 style="color:#a855f7; margin-bottom:0.8rem; font-size:1.2rem;">Valores</h3>
+          <p style="color:#666; font-size:0.9rem;">Paixão por carros, qualidade nas modificações, segurança total, respeito à cultura tuning e transparência com nossos clientes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAJETORIA -->
+  <section style="padding:5rem 3rem; max-width:1200px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <h2 style="font-size:2.4rem; font-weight:900; color:#1a1a2e; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:-0.5px;">Nossa Trajetória</h2>
+      <div style="width:60px; height:3px; background:linear-gradient(135deg,#a855f7,#7c3aed); margin:0.8rem auto; border-radius:2px;"></div>
+    </div>
+    <div style="max-width:700px; margin:0 auto; position:relative; padding-left:2rem; border-left:2px solid #a855f7;">
+      <div style="position:relative; margin-bottom:2rem; padding-left:2rem;">
+        <p style="font-weight:800; color:#a855f7; font-size:1.1rem;">2005</p>
+        <p style="color:#666; font-size:0.92rem;">Fundação da Garage Underground em São Paulo com 3 carros populares turbinados.</p>
+      </div>
+      <div style="position:relative; margin-bottom:2rem; padding-left:2rem;">
+        <p style="font-weight:800; color:#a855f7; font-size:1.1rem;">2010</p>
+        <p style="color:#666; font-size:0.92rem;">Expansão da frota para 15 veículos turbo. Parceria com preparadores profissionais.</p>
+      </div>
+      <div style="position:relative; margin-bottom:2rem; padding-left:2rem;">
+        <p style="font-weight:800; color:#a855f7; font-size:1.1rem;">2016</p>
+        <p style="color:#666; font-size:0.92rem;">Consolidação como referência em locação de populares turbinados. 30 veículos na frota.</p>
+      </div>
+      <div style="position:relative; margin-bottom:2rem; padding-left:2rem;">
+        <p style="font-weight:800; color:#a855f7; font-size:1.1rem;">2020</p>
+        <p style="color:#666; font-size:0.92rem;">Expansão para 5 cidades brasileiras.</p>
+      </div>
+      <div style="position:relative; margin-bottom:2rem; padding-left:2rem;">
+        <p style="font-weight:800; color:#a855f7; font-size:1.1rem;">2022</p>
+        <p style="color:#666; font-size:0.92rem;">Chegada da categoria Clássico com Fusca e Brasília restaurados.</p>
+      </div>
+      <div style="position:relative; margin-bottom:2rem; padding-left:2rem;">
+        <p style="font-weight:800; color:#a855f7; font-size:1.1rem;">2024</p>
+        <p style="color:#666; font-size:0.92rem;">Lançamento da categoria Convencional com Civic, Astra e Corolla. 50+ veículos e 8.000 entusiastas atendidos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA DE ACAO (CTA) -->
+  <section style="background:linear-gradient(180deg,#1a1a2e 0%,#2d1b4e 50%,#1a1a2e 100%); padding:5rem 2rem; text-align:center; border-top:1px solid rgba(168,85,247,0.15); border-bottom:1px solid rgba(168,85,247,0.15);">
+    <h2 style="font-size:2.2rem; font-weight:900; color:#fff; margin-bottom:0.5rem; text-transform:uppercase;">Faz parte da cultura?</h2>
+    <p style="color:rgba(255,255,255,0.6); margin-bottom:2rem; font-size:1rem;">Conheça nossa garagem e reserve o tunado dos seus sonhos.</p>
+    <a href="veiculos.html" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.9rem 2.2rem; border-radius:8px; font-weight:700; font-size:0.88rem; cursor:pointer; text-transform:uppercase; letter-spacing:0.5px; border:none; background:#a855f7; color:#fff; box-shadow:0 4px 20px rgba(168,85,247,0.35); text-decoration:none;">Ver Garagem</a>
+  </section>
+
+  <!-- RODAPE -->
+  <footer style="background:#1a1a2e; padding:3.5rem 0 0; border-top:1px solid rgba(168,85,247,0.15);">
+    <div class="sobre-footer-grid" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:2rem; padding:0 3rem 2.5rem;">
+      <div>
+        <img src="images/logo.png" alt="Garage Underground" style="width:120px; margin-bottom:0.8rem; display:block;">
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">A locadora para quem vive a cultura tuning. Populares brasileiros preparados, turbinados e prontos pra rodar.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:1rem;">Navegação</h3>
+        <a href="index.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Home</a><br>
+        <a href="sobre.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Sobre</a><br>
+        <a href="veiculos.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Veículos</a><br>
+        <a href="simulador.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Simulador</a><br>
+        <a href="contato.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Contato</a>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:1rem;">Contato</h3>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">(11) 4002-8922</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">contato@garageunderground.com.br</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">Av. Paulista, 1000 - São Paulo/SP</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:1rem;">Horário</h3>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">Seg - Sex: 08h às 20h</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">Sábado: 09h às 17h</p>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1); text-align:center; padding:1.2rem;">
+      <p style="color:rgba(255,255,255,0.35); font-size:0.82rem;">&copy; 2026 Garage Underground Locadora Tuning.</p>
+    </div>
+  </footer>
+
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
