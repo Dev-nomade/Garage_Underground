@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva - Garage Underground</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* CSS EMBUTIDO - Reserva (Tema Claro) */
+    .reserva-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .reserva-form {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .reserva-form h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 0.3rem;
+    }
+
+    .reserva-form .subtitle {
+      color: #666;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+    }
+
+    .car-select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .car-select-card {
+      border: 2px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      padding: 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #f9f7ff;
+    }
+
+    .car-select-card:hover {
+      border-color: #a855f7;
+    }
+
+    .car-select-card.selected {
+      border-color: #a855f7;
+      background: rgba(168, 85, 247, 0.08);
+    }
+
+    .car-select-card img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .car-select-card h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.2rem;
+    }
+
+    .car-select-card span {
+      font-size: 0.78rem;
+      color: #a855f7;
+      font-weight: 700;
+    }
+
+    .reserva-summary {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      padding: 2rem;
+      height: fit-content;
+      position: sticky;
+      top: 80px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .reserva-summary h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .summary-item span:last-child {
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0 0;
+      margin-top: 0.5rem;
+      border-top: 2px solid rgba(0, 0, 0, 0.08);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .summary-total span:last-child {
+      color: #a855f7;
+    }
+
+    .reserva-success {
+      display: none;
+      padding: 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 10px;
+      color: #10b981;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .reserva-grid { grid-template-columns: 1fr; }
+      .car-select-grid { grid-template-columns: 1fr; }
+      .linha-formulario { grid-template-columns: 1fr; }
+      .campo-formulario input[type="date"] { max-width: 100%; box-sizing: border-box; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECALHO / NAVEGACAO -->
+  <header>
+    <nav class="barra-navegacao">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Garage Underground">
+      </a>
+      <button class="botao-menu" onclick="toggleMenu(this)">&#9776;</button>
+      <div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="veiculos.html">Veículos</a>
+        <a href="cadastro.html">Cadastro</a>
+        <a href="reserva.html" class="active">Reserva</a>
+        <a href="simulador.html">Simulador</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CABECALHO DA PAGINA COM IMAGEM -->
+  <section class="cabecalho-pagina-imagem">
+    <img src="images/reserva-hero.png" alt="Painel Tuning Roxo">
+    <div class="overlay"></div>
+    <div class="conteudo">
+      <h1>Reserva</h1>
+      <p>Escolha seu tunado e reserve agora.</p>
+      <div class="trilha-navegacao">
+        <a href="index.html">Home</a> / <span>Reserva</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+  <div class="reserva-grid">
+    <div class="reserva-form">
+      <h2>Dados da Reserva</h2>
+      <p class="subtitulo">Selecione o carro e preencha as informações.</p>
+
+      <!-- SELECAO DE VEICULO -->
+      <label style="font-weight:600; font-size:0.88rem; color:#444; display:block; margin-bottom:0.5rem;">Escolha o Veículo</label>
+      <div class="car-select-grid">
+        <div class="car-select-card selected" onclick="selectCar(this, 'VW Gol Quadrado Turbo', 800)">
+          <img src="images/gol-quadrado-turbo.png" alt="VW Gol Quadrado Turbo">
+          <h4>VW Gol Quadrado Turbo</h4>
+          <span>R$ 800/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'Fiat Uno Mille Turbo', 1500)">
+          <img src="images/uno-mille-turbo.png" alt="Fiat Uno Mille Turbo">
+          <h4>Fiat Uno Mille Turbo</h4>
+          <span>R$ 1.500/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'Chevrolet Monza Widebody', 1450)">
+          <img src="images/monza-widebody.png" alt="Chevrolet Monza Widebody">
+          <h4>Chevrolet Monza Widebody</h4>
+          <span>R$ 1.450/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'VW Saveiro Rebaixada', 1800)">
+          <img src="images/saveiro-rebaixada.png" alt="VW Saveiro Rebaixada">
+          <h4>VW Saveiro Rebaixada</h4>
+          <span>R$ 1.800/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'VW UP TSI Turbo Widebody', 900)">
+          <img src="images/up-tsi-widebody.png" alt="VW UP TSI Turbo Widebody">
+          <h4>VW UP TSI Turbo Widebody</h4>
+          <span>R$ 900/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'VW Fusca 1300 Clássico', 650)">
+          <img src="images/fusca-classico.png" alt="VW Fusca 1300 Clássico">
+          <h4>VW Fusca 1300 Clássico</h4>
+          <span>R$ 650/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'VW Brasília Clássica', 550)">
+          <img src="images/brasilia-classica.png" alt="VW Brasília Clássica">
+          <h4>VW Brasília Clássica</h4>
+          <span>R$ 550/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'Honda Civic G10', 850)">
+          <img src="images/civic-g10.png" alt="Honda Civic G10">
+          <h4>Honda Civic G10</h4>
+          <span>R$ 850/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'Chevrolet Astra 2011', 750)">
+          <img src="images/astra-2011.png" alt="Chevrolet Astra 2011">
+          <h4>Chevrolet Astra 2011</h4>
+          <span>R$ 750/dia</span>
+        </div>
+        <div class="car-select-card" onclick="selectCar(this, 'Toyota Corolla 2020', 1100)">
+          <img src="images/corolla-2020.png" alt="Toyota Corolla 2020">
+          <h4>Toyota Corolla 2020</h4>
+          <span>R$ 1.100/dia</span>
+        </div>
+      </div>
+
+      <form onsubmit="return enviarReserva(event)">
+        <div class="campo-formulario">
+          <label for="nomeReserva">Nome Completo</label>
+          <input type="text" id="nomeReserva" placeholder="Seu nome completo" required>
+        </div>
+
+        <div class="linha-formulario">
+          <div class="campo-formulario">
+            <label for="dataRetirada">Data de Retirada</label>
+            <input type="date" id="dataRetirada" required onchange="calcularReserva()" oninput="calcularReserva()">
+          </div>
+          <div class="campo-formulario">
+            <label for="dataDevolucao">Data de Devolução</label>
+            <input type="date" id="dataDevolucao" required onchange="calcularReserva()" oninput="calcularReserva()">
+          </div>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="localRetirada">Local de Retirada</label>
+          <select id="localRetirada">
+            <option>São Paulo - Av. Paulista, 1000 - São Paulo/SP</option>
+            <option>Curitiba - Rua XV de Novembro, 450 - Curitiba/PR</option>
+            <option>Rio de Janeiro - Av. Atlântica, 2200 - Rio de Janeiro/RJ</option>
+            <option>Belo Horizonte (Centro) - Av. Afonso Pena, 1500 - Belo Horizonte/MG</option>
+            <option>Goiânia (Centro) - Av. Goiás, 800 - Goiânia/GO</option>
+          </select>
+        </div>
+
+        <button type="submit" class="botao botao-principal" style="width:100%; justify-content:center; margin-top:1rem;">
+          Confirmar Reserva
+        </button>
+      </form>
+
+      <div class="reserva-success" id="reservaSuccess">
+        &#10004; Reserva confirmada! Em breve entraremos em contato.
+      </div>
+    </div>
+
+    <div class="reserva-summary">
+      <h3>Resumo da Reserva</h3>
+      <div class="summary-item"><span>Veículo</span><span id="sumCar">VW Gol Quadrado Turbo</span></div>
+      <div class="summary-item"><span>Diária</span><span id="sumDaily">R$ 800</span></div>
+      <div class="summary-item"><span>Dias</span><span id="sumDays">-</span></div>
+      <div class="summary-item"><span>Seguro</span><span>Incluso</span></div>
+      <div class="summary-total"><span>Total</span><span id="sumTotal">R$ 0</span></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- RODAPE -->
+  <footer>
+    <div class="rodape-conteudo">
+      <div class="rodape-secao">
+        <img src="images/logo.png" alt="Garage Underground" style="width:120px; margin-bottom:0.8rem;">
+        <p>A locadora para quem vive a cultura tuning. Populares brasileiros preparados, turbinados e prontos pra rodar.</p>
+      </div>
+      <div class="rodape-secao">
+        <h3>Navegação</h3>
+        <a href="index.html">Home</a><br>
+        <a href="veiculos.html">Veículos</a><br>
+        <a href="simulador.html">Simulador</a><br>
+        <a href="contato.html">Contato</a>
+      </div>
+      <div class="rodape-secao">
+        <h3>Contato</h3>
+        <p>(11) 4002-8922</p>
+        <p>contato@garageunderground.com.br</p>
+        <p>Av. Paulista, 1000 - São Paulo/SP</p>
+      </div>
+      <div class="rodape-secao">
+        <h3>Horário</h3>
+        <p>Seg - Sex: 08h às 20h</p>
+        <p>Sábado: 09h às 17h</p>
+      </div>
+    </div>
+    <div class="rodape-base">
+      <p>&copy; 2026 Garage Underground Locadora Tuning.</p>
+    </div>
+  </footer>
+
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
