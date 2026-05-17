@@ -1,0 +1,939 @@
+/* ========================================
+   Garage Underground - CSS Externo
+   Arquivo unico de estilos para 14 paginas
+   Cores: roxo (#a855f7), escuro (#1a1a2e)
+   ======================================== */
+
+/* ---- Reset Geral ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+  background: #fff;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---- Barra de Navegacao ---- */
+.barra-navegacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 3rem;
+  background: rgba(240, 240, 245, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.barra-navegacao.scrolled {
+  padding: 0.6rem 3rem;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 56px;
+  width: auto;
+}
+
+.menu-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.menu-links a {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.55);
+  transition: color 0.3s ease;
+}
+
+.menu-links a:hover {
+  color: #1a1a2e;
+}
+
+.menu-links a.active {
+  color: #a855f7;
+  font-weight: 700;
+}
+
+.botao-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: #1a1a2e;
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 0.3rem;
+}
+
+/* ---- Hero (Banner Principal) ---- */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16162a 50%, #1a1a2e 100%);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hero-selo {
+  display: inline-block;
+  padding: 0.45rem 0;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-size: 3.8rem;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.hero h1 .destaque {
+  color: #a855f7;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 2.2rem;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- Botoes ---- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+.botao-principal {
+  background: #a855f7;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.35);
+}
+
+.botao-principal:hover {
+  background: #9333ea;
+  box-shadow: 0 8px 30px rgba(168, 85, 247, 0.5);
+  transform: translateY(-2px);
+}
+
+.botao-secundario {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.botao-secundario:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.grupo-botoes {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---- Secoes (Layout Geral) ---- */
+.secao {
+  padding: 5rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.secao-alternada {
+  background: #f3f0ff;
+  padding: 5rem 0;
+  border-top: 1px solid rgba(168, 85, 247, 0.08);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.08);
+}
+
+.secao-interna {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.titulo-secao {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.titulo-secao h2 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+
+.linha-decorativa {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  margin: 0.8rem auto;
+  border-radius: 2px;
+}
+
+.titulo-secao p {
+  color: #666;
+  font-size: 1rem;
+}
+
+/* ---- Cabecalho de Pagina (Hero Interno) ---- */
+.cabecalho-pagina {
+  background: linear-gradient(180deg, #1a1a2e 0%, #2d1b4e 100%);
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.cabecalho-pagina h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.cabecalho-pagina p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.05rem;
+}
+
+.trilha-navegacao {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.trilha-navegacao a {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.trilha-navegacao a:hover {
+  color: #a855f7;
+}
+
+.trilha-navegacao span {
+  color: #a855f7;
+}
+
+/* ---- Cabecalho de Pagina com Imagem ---- */
+.cabecalho-pagina-imagem {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cabecalho-pagina-imagem img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+.cabecalho-pagina-imagem .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(26,26,46,0.7) 100%);
+}
+
+.cabecalho-pagina-imagem .conteudo {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+}
+
+.cabecalho-pagina-imagem h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.cabecalho-pagina-imagem p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.1rem;
+  max-width: 500px;
+  margin: 0 auto 1rem;
+}
+
+/* ---- Faixa de Citacao ---- */
+.faixa-citacao {
+  background: #f3f0ff;
+  padding: 4rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(168, 85, 247, 0.08);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.08);
+}
+
+.faixa-citacao h2 {
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  color: #a855f7;
+  max-width: 800px;
+  margin: 0 auto 1rem;
+  line-height: 1.5;
+}
+
+.faixa-citacao p {
+  color: #666;
+  font-size: 0.92rem;
+}
+
+.faixa-citacao-escura {
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+  border: none;
+}
+
+.faixa-citacao-escura h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  font-style: normal;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+.faixa-citacao-escura p {
+  color: #9ca3af;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---- Grade de Cards (Veiculos) ---- */
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.cartao {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.cartao-imagem {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+}
+
+.cartao-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cartao-selo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.3rem 0.9rem;
+  background: #a855f7;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cartao-corpo {
+  padding: 1.3rem;
+}
+
+.cartao-corpo h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 0.4rem;
+}
+
+.cartao-corpo p {
+  font-size: 0.88rem;
+  color: #666;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.cartao-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cartao-preco {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #a855f7;
+}
+
+.cartao-preco small {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #999;
+}
+
+/* ---- Filtros de Categoria ---- */
+.filtros-categoria {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.botao-filtro {
+  padding: 0.6rem 1.5rem;
+  border: 2px solid #a855f7;
+  border-radius: 50px;
+  background: transparent;
+  color: #a855f7;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botao-filtro.active {
+  background: #a855f7;
+  color: #fff;
+}
+
+/* ---- Botao Pequeno (Detalhes nos Cards) ---- */
+.botao-detalhe {
+  padding: 0.5rem 1.2rem;
+  font-size: 0.82rem;
+}
+
+/* ---- Grade de Diferenciais ---- */
+.grade-diferenciais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.cartao-diferencial {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 1.8rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.cartao-diferencial:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  box-shadow: 0 12px 32px rgba(168, 85, 247, 0.08);
+}
+
+.icone-diferencial {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #a855f7;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  border: 2px solid rgba(168, 85, 247, 0.3);
+  border-radius: 10px;
+  margin: 0 auto 1rem;
+}
+
+.cartao-diferencial h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
+}
+
+.cartao-diferencial p {
+  color: #666;
+  font-size: 0.88rem;
+}
+
+/* ---- Grade de Depoimentos ---- */
+.grade-depoimentos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.cartao-depoimento {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.cartao-depoimento::before {
+  content: '\201C';
+  font-size: 4rem;
+  color: #a855f7;
+  opacity: 0.2;
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  line-height: 1;
+}
+
+.texto-depoimento {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.autor-depoimento {
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 0.92rem;
+}
+
+.cargo-depoimento {
+  color: #a855f7;
+  font-size: 0.82rem;
+}
+
+/* ---- Faixa de Acao (CTA) ---- */
+.faixa-acao {
+  background: linear-gradient(180deg, #1a1a2e 0%, #2d1b4e 50%, #1a1a2e 100%);
+  padding: 5rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(168, 85, 247, 0.15);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+.faixa-acao h2 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.faixa-acao p {
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+/* ---- Detalhe do Veiculo ---- */
+.detalhe-veiculo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.galeria-veiculo img {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.info-veiculo h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.preco-destaque {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #a855f7;
+  margin: 1rem 0;
+}
+
+.preco-destaque small {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #999;
+}
+
+/* ---- Ficha Tecnica ---- */
+.ficha-tecnica {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.item-ficha {
+  background: #f9f7ff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.rotulo-ficha {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.valor-ficha {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #a855f7;
+  margin-top: 0.3rem;
+}
+
+/* ---- Informacoes do Veiculo (Pagina de Detalhes) ---- */
+.texto-categoria {
+  color: #a855f7;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.descricao-veiculo {
+  color: #6b7280;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin: 1rem 0;
+}
+
+.titulo-modificacoes {
+  color: #1a1a2e;
+  margin: 1rem 0 0.5rem;
+}
+
+.lista-modificacoes {
+  color: #6b7280;
+  font-size: 0.88rem;
+  padding-left: 1.5rem;
+}
+
+.acoes-veiculo {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.botao-ver-outros {
+  color: #1a1a2e;
+  border-color: #e5e7eb;
+}
+
+/* ---- Formularios ---- */
+.container-formulario {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 2.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.container-formulario h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 0.3rem;
+}
+
+.container-formulario .subtitulo {
+  color: #666;
+  margin-bottom: 2rem;
+  font-size: 0.92rem;
+}
+
+.campo-formulario {
+  margin-bottom: 1.2rem;
+}
+
+.campo-formulario label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #444;
+  margin-bottom: 0.4rem;
+}
+
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  background: #f9f7ff;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+
+.linha-formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ---- Rodape ---- */
+footer {
+  background: #1a1a2e;
+  padding: 3.5rem 0 0;
+  border-top: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+.rodape-conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding: 0 3rem 2.5rem;
+}
+
+.rodape-secao h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.rodape-secao p,
+.rodape-secao a {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.rodape-secao a:hover {
+  color: #a855f7;
+}
+
+.rodape-base {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  padding: 1.2rem;
+}
+
+.rodape-base p {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.82rem;
+}
+
+/* ---- Responsividade (Tablet e Mobile) ---- */
+@media (max-width: 768px) {
+  .barra-navegacao {
+    padding: 0.8rem 1.2rem;
+  }
+
+  .barra-navegacao.scrolled {
+    padding: 0.6rem 1.2rem;
+  }
+
+  .botao-menu {
+    display: block;
+  }
+
+  .menu-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    flex-direction: column;
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .menu-links.open {
+    display: flex;
+  }
+
+  .menu-links a {
+    padding: 0.7rem 0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .menu-links a:last-child {
+    border-bottom: none;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .secao {
+    padding: 3rem 1.2rem;
+  }
+
+  .secao-interna {
+    padding: 0 1.2rem;
+  }
+
+  .grade-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .detalhe-veiculo {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .ficha-tecnica {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .rodape-conteudo {
+    grid-template-columns: 1fr;
+    padding: 0 1.2rem 2rem;
+    gap: 1.5rem;
+  }
+
+  .linha-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho-pagina {
+    padding: 3.5rem 1.2rem 2rem;
+  }
+
+  .cabecalho-pagina h1 {
+    font-size: 2rem;
+  }
+
+  .grupo-botoes {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .faixa-acao {
+    padding: 3rem 1.2rem;
+  }
+}
+
+/* ---- Responsividade (Celular Pequeno) ---- */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .titulo-secao h2,
+  .faixa-acao h2 {
+    font-size: 1.6rem;
+  }
+}
