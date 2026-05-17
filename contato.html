@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato - Garage Underground</title>
+  <style>
+    /* CSS Inline - Contato (responsividade) */
+    * { box-sizing: border-box; }
+    @media (max-width: 768px) {
+      .contato-grid { grid-template-columns: 1fr !important; }
+      .menu-links {
+        display: none !important;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(255,255,255,0.98);
+        flex-direction: column;
+        padding: 0.8rem 1.2rem;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      }
+      .menu-links.open { display: flex !important; flex-direction: column; }
+      .menu-links a {
+        padding: 0.7rem 0 !important;
+        font-size: 0.95rem !important;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+      }
+      .menu-links a:last-child { border-bottom: none; }
+      .botao-menu { display: block !important; }
+      .contato-footer-grid { grid-template-columns: 1fr !important; padding: 0 1.2rem 2rem !important; }
+      .contato-hero-title { font-size: 2rem !important; }
+      .contato-hero-section { min-height: 300px !important; }
+      .contato-hero-section img { object-position: center !important; }
+      nav { padding: 0.8rem 1.2rem !important; }
+      section { padding: 3rem 1.2rem !important; }
+      input, textarea, select { max-width: 100% !important; box-sizing: border-box; }
+      .contato-inner { padding: 0 1rem !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; font-family:'Segoe UI',Arial,sans-serif; color:#333; background:#fff; line-height:1.7; overflow-x:hidden;">
+
+  <!-- CABECALHO / NAVEGACAO -->
+  <header>
+    <nav style="display:flex; align-items:center; justify-content:space-between; padding:0.8rem 3rem; background:rgba(240,240,245,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(0,0,0,0.08); position:sticky; top:0; z-index:1000;">
+      <a href="index.html" style="display:flex; align-items:center; text-decoration:none;">
+        <img src="images/logo.png" alt="Garage Underground" style="height:56px; width:auto; display:block;">
+      </a>
+      <button class="botao-menu" onclick="toggleMenu(this)" style="display:none; background:none; border:none; color:#1a1a2e; font-size:1.6rem; cursor:pointer; padding:0.3rem;">&#9776;</button>
+      <div class="menu-links" style="display:flex; gap:0.5rem; list-style:none;">
+        <a href="index.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Home</a>
+        <a href="sobre.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Sobre</a>
+        <a href="veiculos.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Veículos</a>
+        <a href="cadastro.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Cadastro</a>
+        <a href="reserva.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Reserva</a>
+        <a href="simulador.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:500; color:rgba(0,0,0,0.55); text-decoration:none;">Simulador</a>
+        <a href="contato.html" style="padding:0.4rem 0.8rem; font-size:0.88rem; font-weight:700; color:#a855f7; text-decoration:none;">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CABECALHO DA PAGINA COM IMAGEM -->
+  <section class="contato-hero-section" style="position:relative; min-height:420px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden;">
+    <img src="images/contato-hero.png" alt="Civic FK7 Tuning" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:center;">
+    <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(180deg,rgba(0,0,0,0.3) 0%,rgba(26,26,46,0.75) 100%);"></div>
+    <div style="position:relative; z-index:2; padding:2rem;">
+      <h1 class="contato-hero-title" style="font-size:2.8rem; font-weight:800; color:#fff; text-transform:uppercase; letter-spacing:2px; margin-bottom:0.5rem; text-shadow:0 2px 20px rgba(0,0,0,0.5);">Fale com a Garage</h1>
+      <p style="color:rgba(255,255,255,0.85); font-size:1.1rem; max-width:500px; margin:0 auto 1rem;">Atendimento para entusiastas, pela equipe que entende de tuning.</p>
+      <div style="color:rgba(255,255,255,0.6); font-size:0.88rem;">
+        <a href="index.html" style="color:rgba(255,255,255,0.7); text-decoration:none;">Home</a> / <span style="color:#a855f7;">Contato</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS DE CONTATO -->
+  <section style="padding:5rem 3rem; max-width:1200px; margin:0 auto;">
+    <div class="contato-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; max-width:1100px; margin:0 auto;">
+
+      <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:1.8rem; display:flex; align-items:flex-start; gap:1rem; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+        <div style="font-size:1.8rem; min-width:40px; text-align:center;"></div>
+        <div>
+          <h3 style="font-size:1rem; font-weight:700; color:#1a1a2e; margin-bottom:0.3rem;">Telefone</h3>
+          <p style="color:#666; font-size:0.9rem;">(11) 4002-8922</p>
+          <p style="color:#666; font-size:0.9rem;">Seg a Sex: 08h - 20h</p>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:1.8rem; display:flex; align-items:flex-start; gap:1rem; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+        <div style="font-size:1.8rem; min-width:40px; text-align:center;"></div>
+        <div>
+          <h3 style="font-size:1rem; font-weight:700; color:#1a1a2e; margin-bottom:0.3rem;">E-mail</h3>
+          <p style="color:#666; font-size:0.9rem;">contato@garageunderground.com.br</p>
+          <p style="color:#666; font-size:0.9rem;">Respondemos em até 24h</p>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:1.8rem; display:flex; align-items:flex-start; gap:1rem; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+        <div style="font-size:1.8rem; min-width:40px; text-align:center;"></div>
+        <div>
+          <h3 style="font-size:1rem; font-weight:700; color:#1a1a2e; margin-bottom:0.3rem;">Endereço</h3>
+          <p style="color:#666; font-size:0.9rem;">Av. Paulista, 1000</p>
+          <p style="color:#666; font-size:0.9rem;">São Paulo/SP - CEP 01310-100</p>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:1.8rem; display:flex; align-items:flex-start; gap:1rem; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+        <div style="font-size:1.8rem; min-width:40px; text-align:center;"></div>
+        <div>
+          <h3 style="font-size:1rem; font-weight:700; color:#1a1a2e; margin-bottom:0.3rem;">Redes Sociais</h3>
+          <p style="color:#666; font-size:0.9rem;">@garageunderground</p>
+          <p style="color:#666; font-size:0.9rem;">Instagram, YouTube, TikTok</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE CONTATO -->
+  <section style="background:#f3f0ff; padding:5rem 0; border-top:1px solid rgba(168,85,247,0.08); border-bottom:1px solid rgba(168,85,247,0.08);">
+    <div class="contato-inner" style="max-width:1200px; margin:0 auto; padding:0 3rem;">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <h2 style="font-size:2.4rem; font-weight:900; color:#1a1a2e; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:-0.5px;">Envie uma Mensagem</h2>
+        <div style="width:60px; height:3px; background:linear-gradient(135deg,#a855f7,#7c3aed); margin:0.8rem auto; border-radius:2px;"></div>
+      </div>
+
+      <div style="max-width:700px; margin:0 auto; background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:14px; padding:2.5rem; box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+        <form>
+          <div style="margin-bottom:1.2rem;">
+            <label for="contatoNome" style="display:block; font-weight:600; font-size:0.88rem; color:#444; margin-bottom:0.4rem;">Nome Completo</label>
+            <input type="text" id="contatoNome" placeholder="Seu nome" required style="width:100%; padding:0.8rem 1rem; border:1px solid rgba(0,0,0,0.12); border-radius:10px; font-size:0.92rem; background:#f9f7ff; color:#333; box-sizing:border-box;">
+          </div>
+          <div style="margin-bottom:1.2rem;">
+            <label for="contatoEmail" style="display:block; font-weight:600; font-size:0.88rem; color:#444; margin-bottom:0.4rem;">E-mail</label>
+            <input type="email" id="contatoEmail" placeholder="seuemail@exemplo.com" required style="width:100%; padding:0.8rem 1rem; border:1px solid rgba(0,0,0,0.12); border-radius:10px; font-size:0.92rem; background:#f9f7ff; color:#333; box-sizing:border-box;">
+          </div>
+          <div style="margin-bottom:1.2rem;">
+            <label for="contatoAssunto" style="display:block; font-weight:600; font-size:0.88rem; color:#444; margin-bottom:0.4rem;">Assunto</label>
+            <select id="contatoAssunto" style="width:100%; padding:0.8rem 1rem; border:1px solid rgba(0,0,0,0.12); border-radius:10px; font-size:0.92rem; background:#f9f7ff; color:#333; box-sizing:border-box;">
+              <option>Dúvida sobre veículo</option>
+              <option>Reserva / Locação</option>
+              <option>Parceria / Evento</option>
+              <option>Sugestão</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div style="margin-bottom:1.2rem;">
+            <label for="contatoMsg" style="display:block; font-weight:600; font-size:0.88rem; color:#444; margin-bottom:0.4rem;">Mensagem</label>
+            <textarea id="contatoMsg" rows="5" placeholder="Sua mensagem..." required style="width:100%; padding:0.8rem 1rem; border:1px solid rgba(0,0,0,0.12); border-radius:10px; font-size:0.92rem; background:#f9f7ff; color:#333; resize:vertical; box-sizing:border-box;"></textarea>
+          </div>
+          <button type="submit" style="display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.9rem 2.2rem; border-radius:8px; font-weight:700; font-size:0.88rem; cursor:pointer; text-transform:uppercase; letter-spacing:0.5px; border:none; background:#a855f7; color:#fff; box-shadow:0 4px 20px rgba(168,85,247,0.35); width:100%;">Enviar Mensagem</button>
+        </form>
+        <div id="msgSucesso" style="display:none; padding:1rem; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:10px; color:#10b981; font-size:0.9rem; margin-top:1rem;">
+          &#10004; Mensagem enviada com sucesso! Em breve retornaremos.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPE -->
+  <footer style="background:#1a1a2e; padding:3.5rem 0 0; border-top:1px solid rgba(168,85,247,0.15);">
+    <div class="contato-footer-grid" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:2rem; padding:0 3rem 2.5rem;">
+      <div>
+        <img src="images/logo.png" alt="Garage Underground" style="width:120px; margin-bottom:0.8rem; display:block;">
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">A locadora para quem vive a cultura tuning. Populares brasileiros preparados, turbinados e prontos pra rodar.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:1rem;">Navegação</h3>
+        <a href="index.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Home</a><br>
+        <a href="sobre.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Sobre</a><br>
+        <a href="veiculos.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Veículos</a><br>
+        <a href="simulador.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Simulador</a><br>
+        <a href="contato.html" style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8; text-decoration:none;">Contato</a>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:1rem;">Contato</h3>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">(11) 4002-8922</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">contato@garageunderground.com.br</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">Av. Paulista, 1000 - São Paulo/SP</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:1rem;">Horário</h3>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">Seg - Sex: 08h às 20h</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; line-height:1.8;">Sábado: 09h às 17h</p>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1); text-align:center; padding:1.2rem;">
+      <p style="color:rgba(255,255,255,0.35); font-size:0.82rem;">&copy; 2026 Garage Underground Locadora Tuning.</p>
+    </div>
+  </footer>
+
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>

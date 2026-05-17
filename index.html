@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garage Underground - Locadora Tuning</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CABECALHO / NAVEGACAO -->
+  <header>
+    <nav class="barra-navegacao">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Garage Underground">
+      </a>
+      <button class="botao-menu" onclick="toggleMenu(this)">&#9776;</button>
+      <div class="menu-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="veiculos.html">Veículos</a>
+        <a href="cadastro.html">Cadastro</a>
+        <a href="reserva.html">Reserva</a>
+        <a href="simulador.html">Simulador</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO COM VIDEO -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
+      <source src="images/video-hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-conteudo">
+      <div class="hero-selo">Cultura Tuning desde 2005</div>
+      <h1>Alugue Carros <span class="destaque">Tunados</span> de Verdade</h1>
+      <p>Os populares brasileiros mais insanos, preparados e prontos para rodar. Agora na garagem dos seus sonhos por diária.</p>
+      <div class="grupo-botoes">
+        <a href="veiculos.html" class="botao botao-principal">Ver Garagem</a>
+        <a href="simulador.html" class="botao botao-secundario">Simular Aluguel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA DE CITACAO / SLOGAN -->
+  <section class="faixa-citacao faixa-citacao-escura">
+    <h2>"Carro de verdade não sai de fábrica, ele é construído na <span class="destaque">garagem</span>."</h2>
+    <div class="linha-decorativa"></div>
+    <p>Garage Underground, vivemos a Cultura Tuning</p>
+  </section>
+
+  <!-- DESTAQUES DA GARAGEM -->
+  <section class="secao">
+    <div class="titulo-secao">
+      <h2>Destaques da Garagem</h2>
+      <div class="linha-decorativa"></div>
+      <p>Os populares brasileiros mais insanos, preparados e prontos para rodar. Agora a garagem dos seus sonhos por diária.</p>
+    </div>
+
+    <!-- FILTROS DE CATEGORIA -->
+    <div class="filtros-categoria">
+      <button class="botao-filtro active" onclick="filterCards('todos', this)">Todos</button>
+      <button class="botao-filtro" onclick="filterCards('turbo', this)">Turbo</button>
+      <button class="botao-filtro" onclick="filterCards('classico', this)">Clássico</button>
+      <button class="botao-filtro" onclick="filterCards('convencional', this)">Convencional</button>
+    </div>
+
+    <!-- GRADE DE CARDS DOS VEICULOS -->
+    <div class="grade-cards">
+
+      <!-- VW Gol Quadrado Turbo -->
+      <div class="cartao" data-category="turbo">
+        <div class="cartao-imagem">
+          <img src="images/gol-quadrado-turbo.png" alt="VW Gol Quadrado Turbo">
+          <span class="cartao-selo">Turbo</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>VW Gol Quadrado Turbo</h3>
+          <p>AP Turbo, suspensão de rosca, rodas aro 17 e escape 4x1. O clássico que nunca sai de moda.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 800 <small>/dia</small></span>
+            <a href="detalhes.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fiat Uno Mille Turbo -->
+      <div class="cartao" data-category="turbo">
+        <div class="cartao-imagem">
+          <img src="images/uno-mille-turbo.png" alt="Fiat Uno Mille Turbo">
+          <span class="cartao-selo">Turbo</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>Fiat Uno Mille Turbo</h3>
+          <p>Turbo Garrett T2, rodas 15", escape redimensionado. O terror das ruas.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 1.500 <small>/dia</small></span>
+            <a href="detalhes-uno-mille.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chevrolet Monza Widebody -->
+      <div class="cartao" data-category="turbo">
+        <div class="cartao-imagem">
+          <img src="images/monza-widebody.png" alt="Chevrolet Monza Widebody">
+          <span class="cartao-selo">Turbo</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>Chevrolet Monza Widebody</h3>
+          <p>Widebody sob medida, motor 2.0 turbo forjado e stance extremo. Show car de respeito.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 1.450 <small>/dia</small></span>
+            <a href="detalhes-monza.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- VW Saveiro Rebaixada -->
+      <div class="cartao" data-category="turbo">
+        <div class="cartao-imagem">
+          <img src="images/saveiro-rebaixada.png" alt="VW Saveiro Rebaixada">
+          <span class="cartao-selo">Turbo</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>VW Saveiro Rebaixada</h3>
+          <p>AP Turbo, suspensão de rosca e rodas aro 18. A pickup tunada.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 1.800 <small>/dia</small></span>
+            <a href="detalhes-saveiro.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- VW UP TSI Turbo Widebody -->
+      <div class="cartao" data-category="turbo">
+        <div class="cartao-imagem">
+          <img src="images/up-tsi-widebody.png" alt="VW UP TSI Turbo Widebody">
+          <span class="cartao-selo">Turbo</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>VW UP TSI Turbo Widebody</h3>
+          <p>Compacto turbo de fábrica com kit widebody, suspensão a ar e stance extremo.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 900 <small>/dia</small></span>
+            <a href="detalhes-up-tsi.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- VW Fusca 1300 Classico -->
+      <div class="cartao" data-category="classico">
+        <div class="cartao-imagem">
+          <img src="images/fusca-classico.png" alt="VW Fusca 1300 Clássico">
+          <span class="cartao-selo">Clássico</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>VW Fusca 1300 Clássico</h3>
+          <p>Restauração de concurso, cromados originais, pneus faixa branca. O ícone brasileiro.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 650 <small>/dia</small></span>
+            <a href="detalhes-fusca.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- VW Brasilia Classica -->
+      <div class="cartao" data-category="classico">
+        <div class="cartao-imagem">
+          <img src="images/brasilia-classica.png" alt="VW Brasília Clássica">
+          <span class="cartao-selo">Clássico</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>VW Brasília Clássica</h3>
+          <p>Rebaixada, rodas aro 17 Fuchs e pintura verde limão. A perua que virou lenda.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 550 <small>/dia</small></span>
+            <a href="detalhes-brasilia.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honda Civic G10 -->
+      <div class="cartao" data-category="convencional">
+        <div class="cartao-imagem">
+          <img src="images/civic-g10.png" alt="Honda Civic G10">
+          <span class="cartao-selo">Convencional</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>Honda Civic G10</h3>
+          <p>1.5 Turbo VTEC, rebaixado, rodas aro 18 e teto preto. Elegância com atitude.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 850 <small>/dia</small></span>
+            <a href="detalhes-civic-g10.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chevrolet Astra 2011 -->
+      <div class="cartao" data-category="convencional">
+        <div class="cartao-imagem">
+          <img src="images/astra-2011.png" alt="Chevrolet Astra 2011">
+          <span class="cartao-selo">Convencional</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>Chevrolet Astra 2011</h3>
+          <p>2.0 Flexpower, rebaixado, rodas racing aro 17 e pinças vermelhas. O hatch raiz.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 750 <small>/dia</small></span>
+            <a href="detalhes-astra.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toyota Corolla 2020 -->
+      <div class="cartao" data-category="convencional">
+        <div class="cartao-imagem">
+          <img src="images/corolla-2020.png" alt="Toyota Corolla 2020">
+          <span class="cartao-selo">Convencional</span>
+        </div>
+        <div class="cartao-corpo">
+          <h3>Toyota Corolla 2020</h3>
+          <p>2.0 Dynamic Force, 177cv, câmbio CVT e Toyota Safety Sense. Conforto premium.</p>
+          <div class="cartao-rodape">
+            <span class="cartao-preco">R$ 1.100 <small>/dia</small></span>
+            <a href="detalhes-corolla.html" class="botao botao-principal botao-detalhe">Detalhes</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="secao-alternada">
+    <div class="secao-interna">
+      <div class="titulo-secao">
+        <h2>Por que a Garage Underground?</h2>
+        <div class="linha-decorativa"></div>
+        <p>A única locadora focada em populares brasileiros tunados.</p>
+      </div>
+      <div class="grade-diferenciais">
+        <div class="cartao-diferencial">
+          <div class="icone-diferencial">01</div>
+          <h3>Frota Preparada</h3>
+          <p>Todos os carros são modificados por preparadores profissionais com peças de qualidade.</p>
+        </div>
+        <div class="cartao-diferencial">
+          <div class="icone-diferencial">02</div>
+          <h3>Populares Tunados</h3>
+          <p>Gol, Uno, Monza e Saveiro — os ícones do tuning brasileiro preparados para você.</p>
+        </div>
+        <div class="cartao-diferencial">
+          <div class="icone-diferencial">03</div>
+          <h3>Seguro Completo</h3>
+          <p>Todos os veículos com seguro total, incluindo modificações. Dirija sem preocupação.</p>
+        </div>
+        <div class="cartao-diferencial">
+          <div class="icone-diferencial">04</div>
+          <h3>Para Eventos</h3>
+          <p>Alugue para encontros, exposições, ensaios fotográficos e track days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="secao-alternada">
+    <div class="secao-interna">
+      <div class="titulo-secao">
+        <h2>O que a galera diz</h2>
+        <div class="linha-decorativa"></div>
+      </div>
+      <div class="grade-depoimentos">
+        <div class="cartao-depoimento">
+          <p class="texto-depoimento">Aluguei o Gol Quadrado Turbo pro encontro e todo mundo ficou maluco. Carro preparado de verdade!</p>
+          <p class="autor-depoimento">Lucas Silva</p>
+          <p class="cargo-depoimento">Entusiasta Tuning - São Paulo</p>
+        </div>
+        <div class="cartao-depoimento">
+          <p class="texto-depoimento">O Monza Widebody ficou perfeito pro track day. Motor redondo, escape brutal. Voltarei com certeza.</p>
+          <p class="autor-depoimento">Rafael Mendes</p>
+          <p class="cargo-depoimento">Piloto Amador - Curitiba</p>
+        </div>
+        <div class="cartao-depoimento">
+          <p class="texto-depoimento">Peguei a Saveiro rebaixada pro ensaio fotográfico. A Garage Underground entende o rolê do tuning brasileiro.</p>
+          <p class="autor-depoimento">Bruna Oliveira</p>
+          <p class="cargo-depoimento">Fotógrafa Automotiva - Rio de Janeiro</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA DE ACAO (CTA) -->
+  <section class="faixa-acao">
+    <h2>Bora pra garagem?</h2>
+    <p>Reserve o tunado dos seus sonhos e viva a cultura tuning na prática.</p>
+    <div class="grupo-botoes">
+      <a href="reserva.html" class="botao botao-principal">Fazer Reserva</a>
+    </div>
+  </section>
+
+  <!-- RODAPE -->
+  <footer>
+    <div class="rodape-conteudo">
+      <div class="rodape-secao">
+        <img src="images/logo.png" alt="Garage Underground" style="width:120px; margin-bottom:0.8rem;">
+        <p>A locadora para quem vive a cultura tuning. Populares brasileiros preparados, turbinados e prontos pra rodar.</p>
+      </div>
+      <div class="rodape-secao">
+        <h3>Navegação</h3>
+        <a href="index.html">Home</a><br>
+        <a href="sobre.html">Sobre</a><br>
+        <a href="veiculos.html">Veículos</a><br>
+        <a href="simulador.html">Simulador</a><br>
+        <a href="contato.html">Contato</a>
+      </div>
+      <div class="rodape-secao">
+        <h3>Contato</h3>
+        <p>(11) 4002-8922</p>
+        <p>contato@garageunderground.com.br</p>
+        <p>Av. Paulista, 1000 - São Paulo/SP</p>
+      </div>
+      <div class="rodape-secao">
+        <h3>Horário</h3>
+        <p>Seg - Sex: 08h às 20h</p>
+        <p>Sábado: 09h às 17h</p>
+      </div>
+    </div>
+    <div class="rodape-base">
+      <p>&copy; 2026 Garage Underground Locadora Tuning.</p>
+    </div>
+  </footer>
+
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
